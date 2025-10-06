@@ -1,92 +1,102 @@
 import streamlit as st
 import pandas as pd
-import numpy as np
 import altair as alt
+
+st.title("📊 Interactive Data Plotter")
 
 uploaded_file = st.file_uploader("Drag and drop your file here", type=["csv", "xlsx"])
 
 @st.cache_data
 def load_df(uploaded_file):
     if uploaded_file is not None:
-        # Check file type using name attribute
         if uploaded_file.name.endswith(".csv"):
-            df = pd.read_csv(uploaded_file)
-            return df
+            return pd.read_csv(uploaded_file)
         elif uploaded_file.name.endswith(".xlsx"):
-            df = pd.read_excel(uploaded_file)
-            return df
-        else:
-            return st.error("File is not in .csv or .xlsx format")
-    return st.error("No file uploaded yet")
+            return pd.read_excel(uploaded_file)
+    return None
 
-df=load_df(uploaded_file)
-
-# abscissa=df.columns
-# ordinate=df.columns
-
-# Selection_1= st.selectbox('Choose parameter represented on x-Axis:', abscissa, index=0)
-# Selection_2= st.selectbox('Choose values for y-Axis:', ordinate, index=1)
-# Group=st.selectbox('Choose a column to group samples (optional):', df.columns)
-
-
+df = load_df(uploaded_file)
 
 if df is not None:
-    abscissa = df.columns
-    ordinate = df.columns
+    st.success("✅ File loaded successfully!")
 
-    Selection_1 = st.selectbox('Choose parameter for x-Axis (e.g. Sample, Batch, Treatment):', abscissa, index=0)
-    Selection_2 = st.selectbox('Choose values for y-Axis:', ordinate, index=1)
-    Group = st.selectbox('Choose a column to group samples (optional):', [None] + list(df.columns))
-    Plot_type = st.selectbox('Choose the plot you want to see:', ['Bar Plot', 'Stacked Bar Plot', 'Dot Plot', 'Heatmap'])
+    # Column selectors
+    cols = df.columns.tolist()
+    x_col = st.selectbox("Choose X-axis:", cols, index=0)
+    y_col = st.selectbox("Choose Y-axis:", cols, index=min(1, len(cols)-1))
+    group_col = st.selectbox("Group by (optional):", ["None"] + cols)
 
+    # Plot options
+    plot_type = st.selectbox("Choose plot type:", ["Bar Plot", "Dot Plot"])
+    point_size = st.slider("Dot size", 10, 300, 100, step=10)
+    point_opacity = st.slider("Dot opacity", 0.0, 1.0, 0.8, step=0.1)
 
-### maybe add a theme for color selection later
-
+    # Define functions
     def bar_with_points(df, x_col, y_col, group=None):
-        if group:
-            # Bar = mean of y_col per group
+        if group and group != "None":
             bars = (
                 alt.Chart(df)
-                .mark_bar(opacity=1)
+                .mark_bar()
                 .encode(
-                    x=group,
-                    y=alt.Y(y_col, aggregate="mean"),
-                    color=group
+                    x=alt.X(f"{x_col}:N", title=x_col),
+                    y=alt.Y(f"mean({y_col}):Q", title=f"Mean {y_col}"),
+                    color=alt.Color(f"{group}:N", legend=alt.Legend(title=group))
                 )
             )
-
-            # Points = individual data per sample
             points = (
                 alt.Chart(df)
-                .mark_circle(size=size_var, opacity=op_var,fill="black", stroke="black", strokeWidth=0.5)
+                .mark_circle(size=point_size, opacity=point_opacity, stroke="black")
                 .encode(
-                    x=group,
-                    y=y_col,
-                    tooltip=[alt.Tooltip(y_col, format=".2f")]
-                ).add_params(
-                            op_var,
-                            size_var
-                                )
-            )
-            chart = bars + points
-        else:
-            # No grouping: just show individual values directly
-            bars = (
-                alt.Chart(df)
-                .mark_bar(opacity=1, color="steelblue")
-                .encode(
-                    x=x_col,
-                    y=y_col,
+                    x=alt.X(f"{x_col}:N", title=x_col),
+                    y=alt.Y(f"{y_col}:Q", title=y_col),
+                    color=alt.Color(f"{group}:N", legend=None),
                     tooltip=df.columns.tolist()
                 )
             )
-            chart = bars
+            return bars + points
+        else:
+            return (
+                alt.Chart(df)
+                .mark_bar(color="steelblue")
+                .encode(
+                    x=alt.X(f"{x_col}:N", title=x_col),
+                    y=alt.Y(f"{y_col}:Q", title=y_col),
+                    tooltip=df.columns.tolist()
+                )
+            )
 
-        return chart
+    def dotplot(df, x_col, y_col, group=None):
+        if group and group != "None":
+            return (
+                alt.Chart(df)
+                .mark_circle(size=point_size, opacity=point_opacity, stroke="black")
+                .encode(
+                    x=alt.X(f"{x_col}:N", title=x_col),
+                    y=alt.Y(f"{y_col}:Q", title=y_col),
+                    color=alt.Color(f"{group}:N", legend=alt.Legend(title=group)),
+                    tooltip=df.columns.tolist()
+                )
+            )
+        else:
+            return (
+                alt.Chart(df)
+                .mark_circle(size=point_size, opacity=point_opacity, color="black")
+                .encode(
+                    x=alt.X(f"{x_col}:N", title=x_col),
+                    y=alt.Y(f"{y_col}:Q", title=y_col),
+                    tooltip=df.columns.tolist()
+                )
+            )
 
-slider_op = alt.binding_range(min=0, max=1, step=0.1, name='opacity:')
-slider_size=alt.binding_range(min=0, max=100, step=1, name='size')
-op_var = alt.param(value=1, bind=slider_op)
-size_var = alt.param(value=100, bind=slider_size)
+    # Switch between plot types
+    if plot_type == "Bar Plot":
+        chart = bar_with_points(df, x_col, y_col, group_col)
+    elif plot_type == "Dot Plot":
+        chart = dotplot(df, x_col, y_col, group_col)
+    else:
+        chart = None
 
-st.altair_chart(bar_with_points(df, Selection_1, Selection_2, Group),use_container_width=True)
+    if chart is not None:
+        st.altair_chart(chart.interactive(), use_container_width=True)
+else:
+    st.info("Please upload a CSV or XLSX file to begin.")
