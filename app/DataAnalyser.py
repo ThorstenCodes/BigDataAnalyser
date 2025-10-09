@@ -27,7 +27,7 @@ if df is not None:
     group_col = st.selectbox("Group by (optional):", ["None"] + cols)
 
     # Plot options
-    plot_type = st.selectbox("Choose plot type:", ["Bar Plot", "Dot Plot"])
+    plot_type = st.selectbox("Choose plot type:", ["Bar Plot", "Dot Plot", "Stacked Bar Plot"])
     point_size = st.slider("Dot size", 10, 300, 100, step=10)
     point_opacity = st.slider("Dot opacity", 0.0, 1.0, 0.8, step=0.1)
 
@@ -94,8 +94,8 @@ if df is not None:
                     alt.Chart(df)
                     .mark_bar()
                     .encode(
-                        x=alt.X(f"{group}:N", title=group),
-                        y=alt.Y(f"mean({y_col}):Q", title=f"Mean {y_col}"),
+                        x=alt.X(f"{x_col}:N", title=x_col),
+                        y=alt.Y(f"sum({y_col}):Q", stack='normalize', title=f"Sum of {y_col}"),
                         color=alt.Color(f"{group}:N", scale=alt.Scale(scheme='tableau10'), legend=alt.Legend(title=group, symbolStrokeWidth=0.8))
                     )
                 )
@@ -103,29 +103,23 @@ if df is not None:
                     alt.Chart(df)
                     .mark_circle(size=point_size, opacity=point_opacity, stroke="black", strokeWidth=0.8)
                     .encode(
-                        x=alt.X(f"{group}:N", title=group),
-                        y=alt.Y(f"{y_col}:Q", title=y_col),
-                        color=alt.Color(f"{group}:N", legend=None),
+                        x=alt.X(f"{x_col}:N", title=x_col),
+                        y=alt.Y(f"{y_col}:Q", stack='normalize', title=y_col),
+                        color=alt.Color(f"{group}:N", scale=alt.Scale(scheme='tableau10'), legend=alt.Legend(title=group, symbolStrokeWidth=0.8)),
                         tooltip=df.columns.tolist()
                     )
                 )
                 return bars + points
             else:
-                return (
-                    alt.Chart(df)
-                    .mark_bar(color="steelblue")
-                    .encode(
-                        x=alt.X(f"{x_col}:N", title=x_col),
-                        y=alt.Y(f"{y_col}:Q", title=y_col),
-                        tooltip=df.columns.tolist()
-                    )
-                )
+                 st.info("Choose a group column for stacked bar plots")
 
     # Switch between plot types
     if plot_type == "Bar Plot":
         chart = bar_with_points(df, x_col, y_col, group_col)
     elif plot_type == "Dot Plot":
         chart = dotplot(df, x_col, y_col, group_col)
+    elif plot_type == "Stacked Bar Plot":
+        chart = stacked_bar_plots(df, x_col, y_col, group_col)
     else:
         chart = None
 
