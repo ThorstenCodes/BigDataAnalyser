@@ -38,16 +38,16 @@ if df is not None:
                 alt.Chart(df)
                 .mark_bar()
                 .encode(
-                    x=alt.X(f"{x_col}:N", title=x_col),
+                    x=alt.X(f"{group}:N", title=group),
                     y=alt.Y(f"mean({y_col}):Q", title=f"Mean {y_col}"),
                     color=alt.Color(f"{group}:N", legend=alt.Legend(title=group))
                 )
             )
             points = (
                 alt.Chart(df)
-                .mark_circle(size=point_size, opacity=point_opacity, stroke="black")
+                .mark_circle(size=point_size, opacity=point_opacity, stroke="black", strokeWidth=0.8)
                 .encode(
-                    x=alt.X(f"{x_col}:N", title=x_col),
+                    x=alt.X(f"{group}:N", title=group),
                     y=alt.Y(f"{y_col}:Q", title=y_col),
                     color=alt.Color(f"{group}:N", legend=None),
                     tooltip=df.columns.tolist()
@@ -69,7 +69,7 @@ if df is not None:
         if group and group != "None":
             return (
                 alt.Chart(df)
-                .mark_circle(size=point_size, opacity=point_opacity, stroke="black")
+                .mark_circle(size=point_size, opacity=point_opacity, stroke="black",strokeWidth=0.8)
                 .encode(
                     x=alt.X(f"{x_col}:N", title=x_col),
                     y=alt.Y(f"{y_col}:Q", title=y_col),
@@ -80,7 +80,7 @@ if df is not None:
         else:
             return (
                 alt.Chart(df)
-                .mark_circle(size=point_size, opacity=point_opacity, color="black")
+                .mark_circle(size=point_size, opacity=point_opacity, color="black", strokeWidth=0.8)
                 .encode(
                     x=alt.X(f"{x_col}:N", title=x_col),
                     y=alt.Y(f"{y_col}:Q", title=y_col),
