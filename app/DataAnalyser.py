@@ -40,7 +40,7 @@ if df is not None:
                 .encode(
                     x=alt.X(f"{group}:N", title=group),
                     y=alt.Y(f"mean({y_col}):Q", title=f"Mean {y_col}"),
-                    color=alt.Color(f"{group}:N", legend=alt.Legend(title=group))
+                    color=alt.Color(f"{group}:N", scale=alt.Scale(scheme='tableau10'), legend=alt.Legend(title=group, symbolStrokeWidth=0.8))
                 )
             )
             points = (
@@ -73,7 +73,7 @@ if df is not None:
                 .encode(
                     x=alt.X(f"{x_col}:N", title=x_col),
                     y=alt.Y(f"{y_col}:Q", title=y_col),
-                    color=alt.Color(f"{group}:N", legend=alt.Legend(title=group)),
+                    color=alt.Color(f"{group}:N", scale=alt.Scale(scheme='tableau10'), legend=alt.Legend(title=group, symbolStrokeWidth=0.8)),
                     tooltip=df.columns.tolist()
                 )
             )
@@ -87,6 +87,39 @@ if df is not None:
                     tooltip=df.columns.tolist()
                 )
             )
+
+    def stacked_bar_plots(df, x_col, y_col, group=None):
+            if group and group != "None":
+                bars = (
+                    alt.Chart(df)
+                    .mark_bar()
+                    .encode(
+                        x=alt.X(f"{group}:N", title=group),
+                        y=alt.Y(f"mean({y_col}):Q", title=f"Mean {y_col}"),
+                        color=alt.Color(f"{group}:N", scale=alt.Scale(scheme='tableau10'), legend=alt.Legend(title=group, symbolStrokeWidth=0.8))
+                    )
+                )
+                points = (
+                    alt.Chart(df)
+                    .mark_circle(size=point_size, opacity=point_opacity, stroke="black", strokeWidth=0.8)
+                    .encode(
+                        x=alt.X(f"{group}:N", title=group),
+                        y=alt.Y(f"{y_col}:Q", title=y_col),
+                        color=alt.Color(f"{group}:N", legend=None),
+                        tooltip=df.columns.tolist()
+                    )
+                )
+                return bars + points
+            else:
+                return (
+                    alt.Chart(df)
+                    .mark_bar(color="steelblue")
+                    .encode(
+                        x=alt.X(f"{x_col}:N", title=x_col),
+                        y=alt.Y(f"{y_col}:Q", title=y_col),
+                        tooltip=df.columns.tolist()
+                    )
+                )
 
     # Switch between plot types
     if plot_type == "Bar Plot":
