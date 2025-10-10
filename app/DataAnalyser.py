@@ -53,7 +53,16 @@ if df is not None:
                     tooltip=df.columns.tolist()
                 )
             )
-            return bars + points
+            errorbars = (
+                        alt.Chart(df)
+                        .mark_errorbar(ticks=True, color="black", size=15, thickness=0.8)
+                        .encode(
+                            x=alt.X(f"{group}:N", title=group),
+                            y=alt.Y(f"{y_col}:Q", title=y_col)
+                        )
+                    )
+
+            return bars + points + errorbars
         else:
             return (
                 alt.Chart(df)
@@ -66,16 +75,29 @@ if df is not None:
             )
 
     def dotplot(df, x_col, y_col, group=None):
-        if group and group != "None":
+        if group is not None and group != "None" and group in df.columns:
+            if pd.api.types.is_numeric_dtype(df[group]):
+                color_encoding=alt.Color(f"{group}:Q", scale=alt.Scale(scheme='viridis'))
+                size_encoding=alt.Size(f"{group}:Q")
+
+                encodings = {  "x" : alt.X(f"{x_col}:N", title=x_col),
+                             "y" : alt.Y(f"{y_col}:Q", title=y_col),
+                             "color" : color_encoding,
+                             "size" : size_encoding,
+                             "tooltip" : df.columns.tolist() }
+            else:
+                color_encoding=alt.Color(f"{group}:N", scale=alt.Scale(scheme='tableau10'))
+                shape_encoding=alt.Shape(f"{group}:N", legend=alt.Legend(title=group, symbolStrokeWidth=0.8))
+
+                encodings = {  "x" : alt.X(f"{x_col}:N", title=x_col),
+                             "y" : alt.Y(f"{y_col}:Q", title=y_col),
+                             "fill" : color_encoding,
+                             "shape" : shape_encoding,
+                             "tooltip" : df.columns.tolist() }
             return (
                 alt.Chart(df)
-                .mark_circle(size=point_size, opacity=point_opacity, stroke="black",strokeWidth=0.8)
-                .encode(
-                    x=alt.X(f"{x_col}:N", title=x_col),
-                    y=alt.Y(f"{y_col}:Q", title=y_col),
-                    color=alt.Color(f"{group}:N", scale=alt.Scale(scheme='tableau10'), legend=alt.Legend(title=group, symbolStrokeWidth=0.8)),
-                    tooltip=df.columns.tolist()
-                )
+                .mark_point(size=point_size, opacity=point_opacity, stroke="black",strokeWidth=0.8)
+                .encode(**encodings)
             )
         else:
             return (
@@ -89,7 +111,7 @@ if df is not None:
             )
 
     def stacked_bar_plots(df, x_col, y_col, group=None):
-            if group and group != "None":
+            if group and group != "None" and group != x_col:
                 bars = (
                     alt.Chart(df)
                     .mark_bar()
@@ -111,7 +133,7 @@ if df is not None:
                 )
                 return bars + points
             else:
-                 st.info("Choose a group column for stacked bar plots")
+                 st.info("Choose a group column or a group column differing from x_col for stacked bar plots")
 
     # Switch between plot types
     if plot_type == "Bar Plot":
