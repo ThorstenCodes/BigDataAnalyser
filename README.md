@@ -1,0 +1,60 @@
+# 📊 Interactive Data Analyser App
+
+An interactive Streamlit app for visualizing CSV/XLSX data with bar plots, dot plots, and stacked bar plots.
+
+---
+
+## 🧩 Features
+
+- Upload `.csv` or `.xlsx` files.
+- Choose X-axis, Y-axis, and optional grouping column.
+- Interactive **Altair plots**:
+  - Bar plots with error bars and overlaid points.
+  - Dot plots with variable size, color, and shape.
+  - Normalized stacked bar plots.
+- Adjustable dot size and opacity.
+- Supports both **quantitative** and **categorical** groupings.
+
+---
+
+## 🚀 Live Demo
+
+Open the app in your browser with **Streamlit Cloud**:  
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/YOUR_USERNAME/YOUR_REPO/main/DataAnalyser.py)
+
+> Replace `YOUR_USERNAME` and `YOUR_REPO` with your GitHub username and repository name.
+
+---
+
+## 🛠️ Run Locally
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
+cd YOUR_REPO
+
+2. Make sure you are using Python 3.11+
+
+3. Install dependencies:
+
+´´´pip install -r requirements.txt´´´
+
+4. Run the app
+
+streamlit run DataAnalyser.py
+
+The app will open in your default browser at http://localhost:8501.
+
+⚡ Notes
+
+Use a group column for stacked bars or dot plot encodings. If the group column is quantitative, dot plot points scale with size and color. If categorical, dots are colored and shaped differently.
+
+Supported file formats: .csv and .xlsx.
+
+Tested with Python 3.13 (pyenv) and Streamlit 1.28+.
+
+📬 Contributing
+
+Feel free to open issues or pull requests if you want to suggest improvements or add features!
+
