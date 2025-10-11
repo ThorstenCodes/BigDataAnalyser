@@ -35,42 +35,51 @@ def main():
         # Define functions
         def bar_with_points(df, x_col, y_col, group=None):
             if group and group != "None":
+                # Bars at mean
                 bars = (
                     alt.Chart(df)
                     .mark_bar()
                     .encode(
                         x=alt.X(f"{group}:N", title=group),
                         y=alt.Y(f"mean({y_col}):Q", title=f"Mean {y_col}"),
-                        color=alt.Color(f"{group}:N", scale=alt.Scale(scheme='tableau10'), legend=alt.Legend(title=group, symbolStrokeWidth=0.8))
+                        color=alt.Color(f"{group}:N", scale=alt.Scale(scheme='tableau10'),
+                                        legend=alt.Legend(title=group, symbolStrokeWidth=0.8))
                     )
                 )
+
+                # Error bars = standard deviation
+                errorbars = (
+                    alt.Chart(df)
+                    .mark_errorbar(ticks=True, color="black", size=15, thickness=0.8)
+                    .encode(
+                        x=alt.X(f"{group}:N"),
+                        y=alt.Y(f"{y_col}:Q",
+                                aggregate='stdev',  # <--- standard deviation
+                                title=f"Standard deviation of {y_col}")
+                    )
+                )
+
+                # Optional points
                 points = (
                     alt.Chart(df)
                     .mark_circle(size=point_size, opacity=point_opacity, stroke="black", strokeWidth=0.8)
                     .encode(
-                        x=alt.X(f"{group}:N", title=group),
-                        y=alt.Y(f"{y_col}:Q", title=y_col),
+                        x=alt.X(f"{group}:N"),
+                        y=alt.Y(f"{y_col}:Q"),
                         color=alt.Color(f"{group}:N", legend=None),
                         tooltip=df.columns.tolist()
                     )
                 )
-                errorbars = (
-                            alt.Chart(df)
-                            .mark_errorbar(ticks=True, color="black", size=15, thickness=0.8)
-                            .encode(
-                                x=alt.X(f"{group}:N", title=group),
-                                y=alt.Y(f"{y_col}:Q", title=y_col)
-                            )
-                        )
 
-                return bars + points + errorbars
+                return bars + errorbars + points
             else:
+                # No group
                 return (
                     alt.Chart(df)
                     .mark_bar(color="steelblue")
                     .encode(
                         x=alt.X(f"{x_col}:N", title=x_col),
-                        y=alt.Y(f"{y_col}:Q", title=y_col),
+                        y=alt.Y(f"{y_col}:Q", title=f"{y_col}"),
                         tooltip=df.columns.tolist()
                     )
                 )
@@ -79,11 +88,11 @@ def main():
             if group is not None and group != "None" and group in df.columns:
                 if pd.api.types.is_numeric_dtype(df[group]):
                     color_encoding=alt.Color(f"{group}:Q", scale=alt.Scale(scheme='viridis'))
-                    size_encoding=alt.Size(f"{group}:Q")
+                    size_encoding=alt.Size(f"{group}:Q", legend=alt.Legend(title=group, symbolStrokeWidth=0.8))
 
                     encodings = {  "x" : alt.X(f"{x_col}:N", title=x_col),
                                 "y" : alt.Y(f"{y_col}:Q", title=y_col),
-                                "color" : color_encoding,
+                                "fill" : color_encoding,
                                 "size" : size_encoding,
                                 "tooltip" : df.columns.tolist() }
                 else:
@@ -110,6 +119,7 @@ def main():
                         tooltip=df.columns.tolist()
                     )
                 )
+
 
         def stacked_bar_plots(df, x_col, y_col, group=None):
                 if group and group != "None" and group != x_col:
