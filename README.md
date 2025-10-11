@@ -30,9 +30,8 @@ Open the app in your browser with **Streamlit Cloud**:
 
 1. Clone the repository:
 
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-cd YOUR_REPO```
+```git clone https://github.com/ThorstenCodes/BigDataAnalyser.git
+cd BigDataAnalyser```
 
 2. Make sure you are using Python 3.11+
 
