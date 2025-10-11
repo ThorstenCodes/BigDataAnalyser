@@ -32,17 +32,33 @@ Open the app in your browser with **Streamlit Cloud**:
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-cd YOUR_REPO
+cd YOUR_REPO```
 
 2. Make sure you are using Python 3.11+
 
+Option 1: Using pyenv
+```# Check if pyenv is installed
+pyenv --version
+
+# Install Python 3.11 (or newer)
+pyenv install 3.11.9```
+
+Option 2: Using Conda
+
+```# Create a new conda environment
+conda create -n data_analyser python=3.11
+
+# Activate the environment
+conda activate data_analyser```
+
+
 3. Install dependencies:
 
-´´´pip install -r requirements.txt´´´
+```pip install -r requirements.tx`t```
 
 4. Run the app
 
-streamlit run DataAnalyser.py
+```streamlit run DataAnalyser.py```
 
 The app will open in your default browser at http://localhost:8501.
 
