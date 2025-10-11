@@ -1,8 +1,23 @@
 # 📊 Interactive Data Analyser App
 
-An interactive Streamlit app for visualizing CSV/XLSX data with bar plots, dot plots, and stacked bar plots.
-You can use it directly at www.spacer_until_streamlit_deployed.com *(coming soon)*  
-—or run it locally on your computer or with Docker.
+An interactive Streamlit app for simple generation of vizualisations from **CSV/XLSX data files with bar plots, dot plots, and stacked bar plots.
+You can use it directly online as a **streamlit app** (see the live demo link)  
+—or run it **locally** on your computer or with **Docker**. 
+
+**Note** that data at the moment should  to start with the header line (column names) and that it needs to be in the long f**Note:**  
+- Your data file must include a **header row** with column names.  
+- The data should be in **long format**, meaning each row represents **one observation**.  
+  - Example columns: `Sample`, `Treatment`, `Value`  
+  - Example:
+
+| Sample | Treatment | Value |
+|--------|-----------|-------|
+| A      | Control   | 5.2   |
+| B      | Control   | 4.8   |
+| A      | Drug      | 6.1   |
+| B      | Drug      | 5.9   |
+
+This format ensures the app can correctly group and visualize your data in bar plots, dot plots, and stacked bar plots.
 
 
 ---
@@ -23,7 +38,7 @@ You can use it directly at www.spacer_until_streamlit_deployed.com *(coming soon
 ## 🚀 Live Demo
 
 Open the app in your browser with **Streamlit Cloud**:  
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/ThorstenCodes/data-analysis-app/main/DataAnalyser.py)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge.svg)](https://data-analysis-app-for-everyone.streamlit.app/)
 
 ---
 
