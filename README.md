@@ -23,7 +23,7 @@ You can use it directly at www.spacer_until_streamlit_deployed.com *(coming soon
 ## 🚀 Live Demo
 
 Open the app in your browser with **Streamlit Cloud**:  
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/ThorstenCodes/BigDataAnalyser/main/DataAnalyser.py)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/ThorstenCodes/data-analysis-app/main/DataAnalyser.py)
 
 ---
 
@@ -32,8 +32,8 @@ Open the app in your browser with **Streamlit Cloud**:
 1. Clone the repository:
 
 ```
-git clone https://github.com/ThorstenCodes/BigDataAnalyser.git
-cd BigDataAnalyser
+git clone https://github.com/ThorstenCodes/data-analysis-app.git
+cd data-analysis-app
 ```
 
 2. Make sure you are using Python 3.11+
@@ -45,6 +45,10 @@ pyenv --version
 
 # Install Python 3.11 (or newer)
 pyenv install 3.11.9
+
+# Set the Python version locally for your working directory
+pyenv local 3.11.9
+
 ```
 
 Option 2: Using Conda
@@ -79,13 +83,13 @@ If you prefer to use Docker:
 1. Build the Docker image
 
 ```
-docker build -t bigdata-analyser .
+docker build -t data-analyser-app .
 ```
 
 2. Run the container
 
 ```
-docker run -p 8501:8501 bigdata-analyser
+docker run -p 8501:8501 data-analyser-app
 ```
 
 Then open http://localhost:8501
