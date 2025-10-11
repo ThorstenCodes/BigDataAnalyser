@@ -1,6 +1,9 @@
 # 📊 Interactive Data Analyser App
 
 An interactive Streamlit app for visualizing CSV/XLSX data with bar plots, dot plots, and stacked bar plots.
+You can use it directly at www.spacer_until_streamlit_deployed.com *(coming soon)*  
+—or run it locally on your computer or with Docker.
+
 
 ---
 
@@ -61,6 +64,22 @@ conda activate data_analyser```
 
 The app will open in your default browser at http://localhost:8501.
 
+## 🐳 Run with Docker
+
+If you prefer to use Docker:
+
+1. Build the Docker image
+
+```docker build -t bigdata-analyser .```
+
+2. Run the container
+
+```docker run -p 8501:8501 bigdata-analyser```
+
+Then open http://localhost:8501
+
+
+
 ⚡ Notes
 
 Use a group column for stacked bars or dot plot encodings. If the group column is quantitative, dot plot points scale with size and color. If categorical, dots are colored and shaped differently.
@@ -68,6 +87,10 @@ Use a group column for stacked bars or dot plot encodings. If the group column i
 Supported file formats: .csv and .xlsx.
 
 Tested with Python 3.13 (pyenv) and Streamlit 1.28+.
+
+🧾 License
+
+Licensed under the MIT License.
 
 📬 Contributing
 
