@@ -23,9 +23,7 @@ You can use it directly at www.spacer_until_streamlit_deployed.com *(coming soon
 ## 🚀 Live Demo
 
 Open the app in your browser with **Streamlit Cloud**:  
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/YOUR_USERNAME/YOUR_REPO/main/DataAnalyser.py)
-
-> Replace `YOUR_USERNAME` and `YOUR_REPO` with your GitHub username and repository name.
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/ThorstenCodes/BigDataAnalyser/main/DataAnalyser.py)
 
 ---
 
@@ -33,34 +31,44 @@ Open the app in your browser with **Streamlit Cloud**:
 
 1. Clone the repository:
 
-```git clone https://github.com/ThorstenCodes/BigDataAnalyser.git
-cd BigDataAnalyser```
+```
+git clone https://github.com/ThorstenCodes/BigDataAnalyser.git
+cd BigDataAnalyser
+```
 
 2. Make sure you are using Python 3.11+
 
 Option 1: Using pyenv
-```# Check if pyenv is installed
+```
+# Check if pyenv is installed
 pyenv --version
 
 # Install Python 3.11 (or newer)
-pyenv install 3.11.9```
+pyenv install 3.11.9
+```
 
 Option 2: Using Conda
 
-```# Create a new conda environment
+```
+# Create a new conda environment
 conda create -n data_analyser python=3.11
 
 # Activate the environment
-conda activate data_analyser```
+conda activate data_analyser
+```
 
 
 3. Install dependencies:
 
-```pip install -r requirements.tx`t```
+```
+pip install -r requirements.txt
+```
 
 4. Run the app
 
-```streamlit run DataAnalyser.py```
+```
+streamlit run DataAnalyser.py
+```
 
 The app will open in your default browser at http://localhost:8501.
 
@@ -70,11 +78,15 @@ If you prefer to use Docker:
 
 1. Build the Docker image
 
-```docker build -t bigdata-analyser .```
+```
+docker build -t bigdata-analyser .
+```
 
 2. Run the container
 
-```docker run -p 8501:8501 bigdata-analyser```
+```
+docker run -p 8501:8501 bigdata-analyser
+```
 
 Then open http://localhost:8501
 
